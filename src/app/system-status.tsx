@@ -140,7 +140,7 @@ export async function SystemStatus({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="flex gap-3 rounded-2xl bg-white p-5">
+    <div className="flex gap-3 border border-line bg-white p-5">
       <span className={`mt-1 size-3 shrink-0 rounded-full border border-mist ${view.dot}`} aria-hidden />
       <div>
         <p className="font-semibold">{view.title}</p>

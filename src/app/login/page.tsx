@@ -29,7 +29,7 @@ async function LoginForm({ searchParams }: { searchParams: PageProps<"/login">["
 
   if (status !== "ok") {
     return (
-      <div className="mt-6 rounded-2xl bg-white p-5 text-sm leading-relaxed">
+      <div className="mt-6 border border-line bg-white p-5 text-sm leading-relaxed">
         <p className="font-bold">パスワードがまだ設定されていません</p>
         <p className="mt-1 text-gray">
           Vercel の Settings → Environment Variables に <span className="num font-semibold text-ink">ADMIN_PASSWORD</span>{" "}
@@ -41,7 +41,7 @@ async function LoginForm({ searchParams }: { searchParams: PageProps<"/login">["
   }
 
   return (
-    <ActionForm action={login} className="mt-6 rounded-2xl bg-white p-5">
+    <ActionForm action={login} className="mt-6 border border-line bg-white p-5">
       <input type="hidden" name="next" value={typeof next === "string" ? next : "/carrier"} />
       <label className="label" htmlFor="password">
         パスワード

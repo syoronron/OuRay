@@ -77,11 +77,11 @@ export default async function MyBookingPage({ params, searchParams }: PageProps<
       )}
 
       <p className="num text-[11px] font-medium tracking-[0.2em] text-gray">MY BOOKING</p>
-      <h1 className="mt-1 text-[30px] leading-tight font-normal">予約の確認</h1>
+      <h1 className="mt-1 border-b border-navy pb-2 text-[30px] leading-tight font-bold text-navy">予約の確認</h1>
       <p className="mt-1 text-sm text-gray">{shipper.name} 様</p>
 
       {/* 進み具合 */}
-      <section className="mt-5 rounded-2xl bg-white p-5">
+      <section className="mt-5 border border-line bg-white p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-bold">いまの状況</h2>
           <span
@@ -147,7 +147,7 @@ export default async function MyBookingPage({ params, searchParams }: PageProps<
 
       {/* 便 */}
       {trip && carrier && (
-        <section className="mt-4 rounded-2xl bg-white">
+        <section className="mt-4 border border-line bg-white">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <p className="num text-xl font-bold text-navy">{tripCode(carrier.code, route?.number ?? null)}</p>
             <p className="text-sm text-gray">{carrier.name}</p>
@@ -270,7 +270,7 @@ export default async function MyBookingPage({ params, searchParams }: PageProps<
       </div>
 
       {trip && canCancel(booking.status, trip.booking_cutoff_at, new Date()) && (
-        <ActionForm action={cancelMyBooking} confirm="この予約をキャンセルします。よろしいですか？" className="mt-4 rounded-2xl bg-white p-5">
+        <ActionForm action={cancelMyBooking} confirm="この予約をキャンセルします。よろしいですか？" className="mt-4 border border-line bg-white p-5">
           <input type="hidden" name="token" value={token} />
           <p className="text-sm text-gray">
             <span className="num">{formatDateTime(trip.booking_cutoff_at)}</span>

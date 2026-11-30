@@ -69,20 +69,36 @@ export function CountUp({ to, duration = 1400 }: { to: number; duration?: number
   );
 }
 
-/** パレット枠のマスが、画面に入ったら順に埋まる（data-visible を子の .slot-fill が使う） */
-export function SlotRow({ total, filled, tone }: { total: number; filled: number; tone: "full" | "return" }) {
+/**
+ * 横棒グラフ。画面に入ったら、棒が左から伸びる（動きを減らす設定なら最初から伸びた状態）。
+ * 値はラベルの右に数字で出すので、色だけに頼らずに読める。
+ */
+export function BarChart({
+  rows,
+  max,
+  unit,
+}: {
+  rows: { label: string; value: number; accent?: boolean }[];
+  max: number;
+  unit: string;
+}) {
   const { ref, visible } = useVisible<HTMLDivElement>();
   return (
-    <div ref={ref} data-visible={visible} className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} aria-hidden>
-      {Array.from({ length: total }, (_, i) => (
-        <span key={i} className="relative aspect-square overflow-hidden rounded-[8px] bg-md-surface-container-high">
-          {i < filled && (
+    <div ref={ref} data-visible={visible} className="grid gap-2">
+      {rows.map((r, i) => (
+        <div key={r.label} className="grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-2 text-sm">
+          <span className="text-gray">{r.label}</span>
+          <span className="h-4 bg-white">
             <span
-              className={`slot-fill absolute inset-0 ${tone === "full" ? "bg-navy" : "bg-md-primary"}`}
-              style={{ "--i": i } as CSSProperties}
+              className={`bar-grow block h-full ${r.accent ? "bg-primary" : "bg-navy"}`}
+              style={{ width: `${(r.value / max) * 100}%`, "--i": i } as CSSProperties}
             />
-          )}
-        </span>
+          </span>
+          <span className={`num text-right ${r.accent ? "font-bold text-primary" : "font-bold text-navy"}`}>
+            {r.value}
+            {unit}
+          </span>
+        </div>
       ))}
     </div>
   );

@@ -32,10 +32,10 @@ export default async function BookPage({ params }: PageProps<"/trips/[id]/book">
         ← 便の詳細
       </Link>
       <p className="num text-[11px] font-medium tracking-[0.2em] text-gray">BOOKING</p>
-      <h1 className="mt-1 text-[30px] leading-tight font-normal md:text-[40px]">予約の申込</h1>
+      <h1 className="mt-1 border-b border-navy pb-2 text-[30px] leading-tight font-bold text-navy md:text-[40px]">予約の申込</h1>
 
       {/* 申し込む便（搭乗券のような1行） */}
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl bg-white px-5 py-4">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border border-line bg-white px-5 py-4">
         <span className="num text-lg font-bold text-navy">{tripCode(carrier.code, route?.number ?? null)}</span>
         <span className="num">
           {formatDateShort(dep.date)} {formatTime(dep.minutes)} {origin?.name} → {formatTime(arr.minutes)} {dest?.name}
@@ -68,7 +68,7 @@ export default async function BookPage({ params }: PageProps<"/trips/[id]/book">
           />
         </div>
       ) : (
-        <div className="mt-4 rounded-2xl bg-white p-6 text-sm">
+        <div className="mt-4 border border-line bg-white p-6 text-sm">
           <p className="font-bold">この便は予約できません（{status.label}）</p>
           <Link href={`/trips?date=${dep.date}`} className="mt-3 inline-flex min-h-11 items-center text-navy underline underline-offset-4">
             ほかの便をさがす

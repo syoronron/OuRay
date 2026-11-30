@@ -30,7 +30,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 
 function Panel({ step, title, children }: { step: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl bg-white p-5 md:p-8">
+    <section className="border border-line bg-white p-5 md:p-8">
       <h2 className="mb-4 flex items-center gap-3 text-lg font-bold">
         <span className="num flex size-7 items-center justify-center rounded-full bg-navy text-sm text-white">{step}</span>
         {title}

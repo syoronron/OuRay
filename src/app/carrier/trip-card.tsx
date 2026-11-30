@@ -44,7 +44,7 @@ export function TripCard({
   return (
     <Link
       href={`/carrier/trips/${trip.id}`}
-      className={`block rounded-xl bg-white p-4 ${trip.status === "cancelled" ? "opacity-60" : ""}`}
+      className={`block border border-line bg-white p-4 ${trip.status === "cancelled" ? "opacity-60" : ""}`}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="num text-sm font-semibold">{formatTripTimes(trip.depart_at, trip.arrive_at)}</p>

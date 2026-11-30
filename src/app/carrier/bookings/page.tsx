@@ -84,7 +84,7 @@ export default async function BookingsPage() {
           </h2>
           <div className="grid gap-3">
             {requested.length === 0 ? (
-              <p className="rounded-2xl bg-white p-6 text-center text-sm text-gray">承認待ちの申込はありません。</p>
+              <p className="border border-line bg-white p-6 text-center text-sm text-gray">承認待ちの申込はありません。</p>
             ) : (
               requested.map((b) => card(b, true))
             )}
@@ -95,7 +95,7 @@ export default async function BookingsPage() {
           <h2 className="mb-2 font-bold">これからの予約</h2>
           <div className="grid gap-3">
             {upcoming.length === 0 ? (
-              <p className="rounded-2xl bg-white p-6 text-center text-sm text-gray">確定した予約はまだありません。</p>
+              <p className="border border-line bg-white p-6 text-center text-sm text-gray">確定した予約はまだありません。</p>
             ) : (
               upcoming.map((b) => card(b, false))
             )}
@@ -138,7 +138,7 @@ function BookingCard({
   const category = categories.find((c) => c.code === b.cargo_category);
   const dep = toJst(trip.depart_at);
   return (
-    <article className="rounded-2xl bg-white p-4">
+    <article className="border border-line bg-white p-4">
       <Link href={`/carrier/trips/${trip.id}`} className="flex flex-wrap items-baseline gap-x-3 rounded-[5px] bg-paper px-3 py-2 text-sm">
         <span className="num font-bold text-navy">{code}</span>
         <span className="num">

@@ -60,7 +60,7 @@ export default async function LoadingSheetPage({ params }: PageProps<"/carrier/t
         <PrintButton />
       </div>
 
-      <header className="rounded-2xl bg-white p-4 print:rounded-none print:p-0">
+      <header className="border border-line bg-white p-4 print:rounded-none print:p-0">
         <p className="text-xs text-gray">積込リスト</p>
         <h1 className="num text-xl font-bold">
           <span className="text-navy">{tripCode(carrier.code, route?.number ?? null)}</span>　{formatDateShort(toJst(trip.depart_at).date)}{" "}
@@ -76,9 +76,9 @@ export default async function LoadingSheetPage({ params }: PageProps<"/carrier/t
       </header>
 
       {rows.length === 0 ? (
-        <p className="mt-4 rounded-2xl bg-white p-6 text-center text-sm text-gray">確定した予約はありません。</p>
+        <p className="mt-4 border border-line bg-white p-6 text-center text-sm text-gray">確定した予約はありません。</p>
       ) : (
-        <div className="mt-3 overflow-x-auto rounded-2xl bg-white p-2 print:overflow-visible print:rounded-none print:p-0">
+        <div className="mt-3 overflow-x-auto border border-line bg-white p-2 print:overflow-visible print:rounded-none print:p-0">
           <table className="num w-full min-w-[720px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b-2 border-ink">

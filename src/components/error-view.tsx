@@ -12,7 +12,7 @@ export function ErrorView({ error, retry }: { error: unknown; retry: () => void 
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-8">
-      <div className="rounded-2xl bg-white p-5">
+      <div className="border border-line bg-white p-5">
         <p className="flex items-center gap-2 font-bold">
           <span className="inline-block size-3 bg-danger" aria-hidden />
           うまく表示できませんでした

@@ -89,7 +89,7 @@ export default async function TripsBoardPage({ searchParams }: PageProps<"/trips
   return (
     <>
       <p className="num text-[11px] font-medium tracking-[0.2em] text-gray">{s.dir === "dep" ? "DEPARTURES" : "ARRIVALS"}</p>
-      <h1 className="mt-1 text-[30px] leading-tight font-normal md:text-[44px]">{s.dir === "dep" ? "出発便一覧" : "到着便一覧"}</h1>
+      <h1 className="mt-1 border-b border-navy pb-2 text-[30px] leading-tight font-bold text-navy md:text-[44px]">{s.dir === "dep" ? "出発便一覧" : "到着便一覧"}</h1>
       <p className="mt-2 text-sm leading-relaxed text-gray">
         トラックの帰り便などの空きを、パレット1枠から予約できます。日時と場所が決まった便なので、安く運べます。
       </p>
@@ -124,7 +124,7 @@ export default async function TripsBoardPage({ searchParams }: PageProps<"/trips
         </Form>
       </div>
 
-      <section className="-mx-4 mt-6 rounded-t-2xl bg-white px-4 pt-6 pb-6 md:mx-0 md:rounded-2xl md:p-12">
+      <section className="-mx-4 mt-6 border-y border-line bg-white px-4 pt-6 pb-6 md:mx-0 md:border md:p-12">
         <AutoSubmitForm className="grid gap-3">
           {s.dir === "arr" && <input type="hidden" name="dir" value="arr" />}
           {s.q && <input type="hidden" name="q" value={s.q} />}

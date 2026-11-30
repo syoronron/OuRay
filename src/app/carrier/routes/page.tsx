@@ -53,10 +53,10 @@ export default async function RoutesPage() {
             定期ルートを追加する
           </Link>
           {ordered.length === 0 && (
-            <p className="rounded-2xl bg-white p-6 text-center text-sm text-gray">まだ定期ルートがありません。</p>
+            <p className="border border-line bg-white p-6 text-center text-sm text-gray">まだ定期ルートがありません。</p>
           )}
           {ordered.map((r) => (
-            <Link key={r.id} href={`/carrier/routes/${r.id}`} className="block rounded-xl bg-white p-4">
+            <Link key={r.id} href={`/carrier/routes/${r.id}`} className="block border border-line bg-white p-4">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-bold">
                   <span className="num mr-2 text-sm">{r.number !== null ? tripCode(carrier.code, r.number) : "—"}</span>

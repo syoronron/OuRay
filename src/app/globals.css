@@ -2,17 +2,17 @@
 
 /*
  * OuRay デザイントークン
- * 空港のフライト情報ページを参考にした、明るく落ち着いた配色。
- *   背景は青みのある薄いグレー、内容は白い角丸のパネル、一覧の行は薄いグレー。
- *   決定ボタン・選択中は青（primary）、文字のリンク・ラベルは紺（navy）。
+ * 企業のプレゼン資料（PowerPoint・Keynote の標準テンプレート）に近い、実務的な見た目。
+ *   白い背景＋紺・グレー＋差し色1色（青 #0058AA）。
+ *   情報の整理には薄いグレーの四角（paper）、区切りには細い横線（line）。角はすべて直角。
  */
 :root {
-  --paper: #f6f8fb;
+  --paper: #f2f3f5;
   --white: #ffffff;
   --ink: #081018;
   --gray: #545a61;
   --mist: #cbd2d9;
-  --line: #e4e8ed;
+  --line: #d9dce1;
   --primary: #0058aa;
   --navy: #033b7d;
   --warn: #b85400;
@@ -35,10 +35,20 @@
 }
 
 body {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * 角は直角だけで構成する（丸い枠・角丸を使わない）。全ページに効かせるため、ここでまとめて 0 にする。
+ * ロゴのマークや円グラフは SVG の図形なので、この指定の影響を受けない。
+ */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
 }
 
 /* 斜線パターン：空き（まだ売れていない荷台） */
@@ -75,46 +85,12 @@ body {
 }
 
 /* =====================================================================
- * Material Design 3（トップページで使う）
- * 色は primary #0058AA から作った役割の色。形・動きも M3 の値に合わせる。
- * 他の画面には影響しないよう、ここのクラス・変数を使ったところだけに効く。
+ * 動き（トップページで使う）
  * ===================================================================== */
 :root {
-  --md-primary: #0058aa;
-  --md-on-primary: #ffffff;
-  --md-primary-container: #d6e3ff;
-  --md-on-primary-container: #001b3e;
-  --md-secondary-container: #dae2f9;
-  --md-on-secondary-container: #131c2b;
-  --md-tertiary: #006a60;
-  --md-tertiary-container: #9ef2e4;
-  --md-surface: #f9f9ff;
-  --md-surface-container: #ededf4;
-  --md-surface-container-high: #e7e8ee;
-  --md-on-surface: #191c20;
-  --md-on-surface-variant: #43474e;
-  --md-outline-variant: #c3c6cf;
-  /* M3 の動き：強調（emphasized）の曲線と長さ */
+  /* 動きの曲線（Material Design 3 の値） */
   --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
   --md-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --md-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-}
-
-@theme inline {
-  --color-md-primary: var(--md-primary);
-  --color-md-on-primary: var(--md-on-primary);
-  --color-md-primary-container: var(--md-primary-container);
-  --color-md-on-primary-container: var(--md-on-primary-container);
-  --color-md-secondary-container: var(--md-secondary-container);
-  --color-md-on-secondary-container: var(--md-on-secondary-container);
-  --color-md-tertiary: var(--md-tertiary);
-  --color-md-tertiary-container: var(--md-tertiary-container);
-  --color-md-surface: var(--md-surface);
-  --color-md-surface-container: var(--md-surface-container);
-  --color-md-surface-container-high: var(--md-surface-container-high);
-  --color-md-on-surface: var(--md-on-surface);
-  --color-md-on-surface-variant: var(--md-on-surface-variant);
-  --color-md-outline-variant: var(--md-outline-variant);
 }
 
 /* ---------- 動き（キネティック・タイポグラフィ） ---------- */
@@ -133,13 +109,13 @@ body {
 
 /* 言葉の下に、左から線が引かれる */
 @keyframes underline-sweep {
-  from { background-size: 0% 0.38em; }
-  to { background-size: 100% 0.38em; }
+  from { background-size: 0% 0.12em; }
+  to { background-size: 100% 0.12em; }
 }
 .sweep-underline {
-  background-image: linear-gradient(var(--md-tertiary-container), var(--md-tertiary-container));
+  background-image: linear-gradient(var(--primary), var(--primary));
   background-repeat: no-repeat;
-  background-position: 0 88%;
+  background-position: 0 100%;
   animation: underline-sweep 900ms var(--md-ease-emphasized) both;
   animation-delay: var(--start, 1200ms);
 }
@@ -177,15 +153,15 @@ body {
 }
 .truck-round-trip { animation: truck-round-trip 7s var(--md-ease-emphasized) infinite; }
 
-/* パレット枠が順に埋まる */
-@keyframes slot-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.slot-fill {
-  transform-origin: bottom;
-  animation: slot-fill 600ms var(--md-ease-decelerate) both;
-  animation-delay: calc(var(--i) * 120ms + 300ms);
+/* 棒グラフの棒が、左から順に伸びる */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 800ms var(--md-ease-decelerate) both;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
   animation-play-state: paused;
 }
-[data-visible="true"] .slot-fill { animation-play-state: running; }
+[data-visible="true"] .bar-grow { animation-play-state: running; }
 
 /* 写真がゆっくり寄っていく */
 @keyframes slow-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
@@ -207,9 +183,9 @@ body {
 
 /* 動きを減らす設定の端末では、動きを止めて最後の状態を見せる */
 @media (prefers-reduced-motion: reduce) {
-  .kinetic-char, .sweep-underline, .word-cycle, .road-flow, .truck-round-trip, .slot-fill, .slow-zoom {
+  .kinetic-char, .sweep-underline, .word-cycle, .road-flow, .truck-round-trip, .bar-grow, .slow-zoom {
     animation: none !important;
   }
-  .sweep-underline { background-size: 100% 0.38em; }
+  .sweep-underline { background-size: 100% 0.12em; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }

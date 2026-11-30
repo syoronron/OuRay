@@ -39,7 +39,7 @@ export default async function BoardTripPage({ params }: PageProps<"/trips/[id]">
         ← 出発便一覧
       </Link>
 
-      <div className="rounded-2xl bg-white">
+      <div className="border border-line bg-white">
         <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-4">
           <p className="num text-xl font-bold text-navy">{tripCode(carrier.code, route?.number ?? null)}</p>
           <StatusBadge status={status} />
