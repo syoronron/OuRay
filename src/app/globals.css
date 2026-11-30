@@ -73,3 +73,143 @@ body {
     print-color-adjust: exact;
   }
 }
+
+/* =====================================================================
+ * Material Design 3（トップページで使う）
+ * 色は primary #0058AA から作った役割の色。形・動きも M3 の値に合わせる。
+ * 他の画面には影響しないよう、ここのクラス・変数を使ったところだけに効く。
+ * ===================================================================== */
+:root {
+  --md-primary: #0058aa;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d6e3ff;
+  --md-on-primary-container: #001b3e;
+  --md-secondary-container: #dae2f9;
+  --md-on-secondary-container: #131c2b;
+  --md-tertiary: #006a60;
+  --md-tertiary-container: #9ef2e4;
+  --md-surface: #f9f9ff;
+  --md-surface-container: #ededf4;
+  --md-surface-container-high: #e7e8ee;
+  --md-on-surface: #191c20;
+  --md-on-surface-variant: #43474e;
+  --md-outline-variant: #c3c6cf;
+  /* M3 の動き：強調（emphasized）の曲線と長さ */
+  --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+@theme inline {
+  --color-md-primary: var(--md-primary);
+  --color-md-on-primary: var(--md-on-primary);
+  --color-md-primary-container: var(--md-primary-container);
+  --color-md-on-primary-container: var(--md-on-primary-container);
+  --color-md-secondary-container: var(--md-secondary-container);
+  --color-md-on-secondary-container: var(--md-on-secondary-container);
+  --color-md-tertiary: var(--md-tertiary);
+  --color-md-tertiary-container: var(--md-tertiary-container);
+  --color-md-surface: var(--md-surface);
+  --color-md-surface-container: var(--md-surface-container);
+  --color-md-surface-container-high: var(--md-surface-container-high);
+  --color-md-on-surface: var(--md-on-surface);
+  --color-md-on-surface-variant: var(--md-on-surface-variant);
+  --color-md-outline-variant: var(--md-outline-variant);
+}
+
+/* ---------- 動き（キネティック・タイポグラフィ） ---------- */
+
+/* 1文字ずつ、下からぼかしを取りながら浮かび上がる */
+@keyframes kinetic-rise {
+  from { opacity: 0; transform: translateY(0.6em) rotate(4deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.kinetic-char {
+  display: inline-block;
+  white-space: pre;
+  animation: kinetic-rise 900ms var(--md-ease-decelerate) both;
+  animation-delay: calc(var(--start, 0ms) + var(--i) * 45ms);
+}
+
+/* 言葉の下に、左から線が引かれる */
+@keyframes underline-sweep {
+  from { background-size: 0% 0.38em; }
+  to { background-size: 100% 0.38em; }
+}
+.sweep-underline {
+  background-image: linear-gradient(var(--md-tertiary-container), var(--md-tertiary-container));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  animation: underline-sweep 900ms var(--md-ease-emphasized) both;
+  animation-delay: var(--start, 1200ms);
+}
+
+/* 入れ替わる言葉（下から入って上へ抜ける） */
+@keyframes word-in {
+  0% { opacity: 0; transform: translateY(70%); filter: blur(4px); }
+  14%, 86% { opacity: 1; transform: none; filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-70%); filter: blur(4px); }
+}
+.word-cycle { animation: word-in var(--cycle, 2600ms) var(--md-ease-emphasized) both; }
+
+/* ---------- 動き（UI） ---------- */
+
+/* 画面に入ってきたら、下からふわっと出る */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 700ms var(--md-ease-decelerate), transform 700ms var(--md-ease-decelerate);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-visible="true"] { opacity: 1; transform: none; }
+
+/* 道路の破線が流れる */
+@keyframes road-flow { to { stroke-dashoffset: -40; } }
+.road-flow { animation: road-flow 1.2s linear infinite; }
+
+/* トラックが行って帰ってくる（往来） */
+@keyframes truck-round-trip {
+  0% { left: 0; transform: scaleX(1); }
+  45% { left: calc(100% - 2rem); transform: scaleX(1); }
+  50% { left: calc(100% - 2rem); transform: scaleX(-1); }
+  95% { left: 0; transform: scaleX(-1); }
+  100% { left: 0; transform: scaleX(1); }
+}
+.truck-round-trip { animation: truck-round-trip 7s var(--md-ease-emphasized) infinite; }
+
+/* パレット枠が順に埋まる */
+@keyframes slot-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.slot-fill {
+  transform-origin: bottom;
+  animation: slot-fill 600ms var(--md-ease-decelerate) both;
+  animation-delay: calc(var(--i) * 120ms + 300ms);
+  animation-play-state: paused;
+}
+[data-visible="true"] .slot-fill { animation-play-state: running; }
+
+/* 写真がゆっくり寄っていく */
+@keyframes slow-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.slow-zoom { animation: slow-zoom 2.4s var(--md-ease-decelerate) both; }
+
+/* M3 の押したときの反応（state layer） */
+.state-layer { position: relative; overflow: hidden; isolation: isolate; }
+.state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms var(--md-ease-emphasized);
+  z-index: -1;
+}
+.state-layer:hover::after { opacity: 0.08; }
+.state-layer:active::after { opacity: 0.12; }
+
+/* 動きを減らす設定の端末では、動きを止めて最後の状態を見せる */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-char, .sweep-underline, .word-cycle, .road-flow, .truck-round-trip, .slot-fill, .slow-zoom {
+    animation: none !important;
+  }
+  .sweep-underline { background-size: 100% 0.38em; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
