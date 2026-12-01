@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BadgeCheck,
-  Building2,
   ClipboardCheck,
   PackageCheck,
   Route,
@@ -75,29 +74,6 @@ function Bullets({ items }: { items: ReactNode[] }) {
   );
 }
 
-/** 行きは満載、帰りは空き。トラックが道の端から端まで行って帰ってくる（往来） */
-function RoundTripRoad() {
-  return (
-    <div className="mt-8 border border-line bg-white/85 px-4 pt-3 pb-4" aria-hidden>
-      <div className="flex justify-between text-[11px] font-bold">
-        <span className="flex items-center gap-1 text-navy">
-          <Building2 size={12} /> 行き：満載
-        </span>
-        <span className="text-primary">帰り：空きを予約</span>
-      </div>
-      <div className="relative mt-3 h-8">
-        <svg className="absolute inset-x-0 top-1/2 h-2 w-full -translate-y-1/2" preserveAspectRatio="none" viewBox="0 0 100 2">
-          <line x1="0" y1="1" x2="100" y2="1" stroke="#d9dce1" strokeWidth="2" />
-          <line className="road-flow" x1="0" y1="1" x2="100" y2="1" stroke="#0058aa" strokeWidth="2" strokeDasharray="6 4" />
-        </svg>
-        <span className="truck-round-trip absolute top-0 left-0 flex size-8 items-center justify-center bg-navy text-white">
-          <Truck size={17} strokeWidth={2.2} />
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <div className="min-h-svh bg-white text-ink">
@@ -137,9 +113,7 @@ export default function Home() {
             使う。
           </p>
 
-          <RoundTripRoad />
-
-          <div className="mt-6 grid gap-3 md:max-w-xl md:grid-cols-2">
+          <div className="mt-8 grid gap-3 md:max-w-xl md:grid-cols-2">
             <Link
               href="/trips"
               className="state-layer flex min-h-14 items-center justify-between gap-3 bg-primary px-5 font-bold text-white transition-transform duration-200 hover:-translate-y-0.5"

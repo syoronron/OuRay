@@ -139,20 +139,6 @@ body {
 }
 .reveal[data-visible="true"] { opacity: 1; transform: none; }
 
-/* 道路の破線が流れる */
-@keyframes road-flow { to { stroke-dashoffset: -40; } }
-.road-flow { animation: road-flow 1.2s linear infinite; }
-
-/* トラックが行って帰ってくる（往来） */
-@keyframes truck-round-trip {
-  0% { left: 0; transform: scaleX(1); }
-  45% { left: calc(100% - 2rem); transform: scaleX(1); }
-  50% { left: calc(100% - 2rem); transform: scaleX(-1); }
-  95% { left: 0; transform: scaleX(-1); }
-  100% { left: 0; transform: scaleX(1); }
-}
-.truck-round-trip { animation: truck-round-trip 7s var(--md-ease-emphasized) infinite; }
-
 /* 棒グラフの棒が、左から順に伸びる */
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .bar-grow {
@@ -183,7 +169,7 @@ body {
 
 /* 動きを減らす設定の端末では、動きを止めて最後の状態を見せる */
 @media (prefers-reduced-motion: reduce) {
-  .kinetic-char, .sweep-underline, .word-cycle, .road-flow, .truck-round-trip, .bar-grow, .slow-zoom {
+  .kinetic-char, .sweep-underline, .word-cycle, .bar-grow, .slow-zoom {
     animation: none !important;
   }
   .sweep-underline { background-size: 100% 0.12em; }
